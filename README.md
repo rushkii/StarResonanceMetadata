@@ -24,9 +24,15 @@ A tool for dumping BPSR `global-metadata.dat` from memory dump files. Supports b
 
 The `.DMP` file will be generated in Windows temporary folder (a popup of "Go to file" prompt will be shown). Once generated, move the `.DMP` file to the same directory where `dump_global_metadata.py` exists for easier access.
 
-**Recommended:** Create dump file when the game is logged-in.
+> [!important]
+> **Recommended:** Create the dump file while the game is on the main menu.
+>
+> This helps prevent the dump file from becoming oversized. On the main menu, the dump file might be around 2 GB+, whereas creating it in-game can produce a file of 10 GB+ or more, which can cause the script to run more slowly.
 
 ### Option 2: Automatic Process Dumping (Windows Only)
+
+> [!note]
+> If you installed BPSR for specific user (not for all users), you may need to run `dump_global_metadata.py` as Administrator. Otherwise, you might encounter an `OpenProcess failed (error: 5)` message, which indicates **Access Denied**.
 
 The tool can automatically create a memory dump from a running process:
 
@@ -55,36 +61,43 @@ python dump_global_metadata.py <dumpfile> <output.dat>
 ### Examples
 
 **Extract from existing dump file:**
+
 ```sh
 python dump_global_metadata.py BPSR.DMP global-metadata.dat
 ```
 
 **Auto-detect and dump running process:**
+
 ```sh
 python dump_global_metadata.py
 ```
 
 **Specify process explicitly:**
+
 ```sh
 python dump_global_metadata.py --process BPSR_STEAM.exe
 ```
 
 **Custom dump file location:**
+
 ```sh
 python dump_global_metadata.py --process BPSR.exe --dump-out ./my-dump.dmp
 ```
 
 **Delete dump file after extraction:**
+
 ```sh
 python dump_global_metadata.py --process BPSR.exe --delete-dump
 ```
 
 **Verbose logging:**
+
 ```sh
 python dump_global_metadata.py BPSR.DMP global-metadata.dat -v
 ```
 
 **All options:**
+
 ```sh
 python dump_global_metadata.py --process BPSR.exe --dump-out ./dump.dmp --delete-dump -vv
 ```
