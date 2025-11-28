@@ -341,7 +341,14 @@ def create_dump_for_process(process_name: str, dump_path: Path) -> bool:
     LOGGER.info("Creating dump at %s", dump_path)
     h_process = open_process(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, False, pid)
     if not h_process:
-        raise RuntimeError(f"OpenProcess failed (error {ctypes.get_last_error()})")
+        code = ctypes.get_last_error()
+        if(code == 5):
+            raise RuntimeError(
+                f"OpenProcess failed: Access denied (error {code}). "
+                "Try running as Administrator."
+            )
+        else:
+            raise RuntimeError(f"OpenProcess failed (error {code})")
 
     INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
     h_file = create_file(
