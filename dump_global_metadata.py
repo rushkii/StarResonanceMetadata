@@ -37,6 +37,9 @@ LOGGER = logging.getLogger(__name__)
 # structures within memory dumps. Used to locate metadata headers in raw dump data.
 IL2CPP_MAGIC = b"\xaf\x1b\xb1\xfa"
 
+# Known BPSR process names for auto-detection.
+KNOWN_PROCESS = ("BPSR.exe", "BPSR_STEAM.exe", "StarSEA.exe")
+
 
 def parse_args(argv: Iterable[str] | None = None) -> argparse.Namespace:
     """Parse command-line arguments.
@@ -209,7 +212,7 @@ def find_bpsr_process() -> str | None:
     # Try BPSR.exe first (standard version), then fall back to BPSR_STEAM.exe.
     # This priority order ensures the standard version is preferred when both
     # are available, which is the more common use case.
-    for process_name in ("BPSR.exe", "BPSR_STEAM.exe"):
+    for process_name in KNOWN_PROCESS:
         try:
             output = os.popen(f'tasklist /FI "IMAGENAME eq {process_name}" /NH').read()
             for line in output.splitlines():
